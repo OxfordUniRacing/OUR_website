@@ -164,11 +164,19 @@ Pages CMS configuration is stored in `.pages.yml`. Content is managed through:
 
 ### Design System
 
-**Brand Colors:**
-- Oxford Blue: `#002147` (primary)
-- Gold Yellow: `#FFAB13` (accent)
-- Silver: `#C0C0C0` (secondary)
-- White: `#FFFFFF`
+**Brand Colours:**
+- Oxford Blue: `#002147` or `oxford-blue` (primary)
+- Oxford Gold: `#FFAB13` or `oxford-gold` (accent)
+- Neutral Greys: (secondary)
+   - Almost White: `#F9FAFB` or `gray-50`
+   - Very Pale Grey: `#F3F4F6` or `gray-100`
+   - Light Grey: `#E5E7EB` or `gray-200`
+   - Soft Grey: `#D1D5DB` or `gray-300`
+   - Medium Grey: `#6B7280` or `gray-500`
+   - Dark Grey: `#4B5563` or `gray-600`
+   - Deep Grey: `#374151` or `gray-700` 
+   - Almost Black: `#111827` or `gray-900` (default foreground text on light surfaces)
+- White: `#FFFFFF` or `white`
 
 **Typography:**
 - Sans-serif: Inter

@@ -194,7 +194,7 @@ export default function InclusionPage() {
               Confidential contact:{' '}
               <Link
                 href={config.welfareOfficer.contactFormLink}
-                className="underline text-[#FFAB13] hover:text-[#FFAB13]/90"
+                className="underline text-oxford-gold hover:text-oxford-gold/90"
               >
                 Concerns & Welfare Form
               </Link>
@@ -275,7 +275,7 @@ export default function InclusionPage() {
                   href="https://racingpride.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-oxford-blue underline hover:text-[#FFAB13]"
+                  className="text-oxford-blue underline hover:text-oxford-gold"
                 >
                   Racing Pride
                 </a>

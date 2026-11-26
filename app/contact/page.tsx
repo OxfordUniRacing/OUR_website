@@ -95,7 +95,7 @@ export default function ContactPage() {
               </p>
               <a
                 href="/sponsors"
-                className="inline-block bg-[#FFAB13] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#FFAB13]/90 transition-colors"
+                className="inline-block bg-oxford-gold text-white px-6 py-3 rounded-lg font-medium hover:bg-oxford-gold/90 transition-colors"
               >
                 See our sponsor page
               </a>

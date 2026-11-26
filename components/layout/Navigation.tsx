@@ -98,9 +98,9 @@ export default function Navigation() {
             <Link
               href={item.href}
               className={cn(
-                'text-sm font-medium transition-colors hover:text-[#FFAB13]/90',
+                'text-sm font-medium transition-colors hover:text-oxford-gold/90',
                 isActive(item.href)
-                  ? 'text-[#FFAB13]'
+                  ? 'text-oxford-gold'
                   : 'text-white hover:text-gray-200'
               )}
             >
@@ -132,7 +132,7 @@ export default function Navigation() {
                     className={cn(
                       'block px-4 py-2 text-sm transition-colors hover:bg-gray-50',
                       isActive(child.href)
-                        ? 'text-[#FFAB13]'
+                        ? 'text-oxford-gold'
                         : 'text-gray-700 hover:text-gray-900'
                     )}
                   >
@@ -175,7 +175,7 @@ export default function Navigation() {
                   className={cn(
                     'block rounded-md px-3 py-2 text-base font-medium transition-colors',
                     isActive(item.href)
-                      ? 'bg-[#FFAB13] text-white'
+                      ? 'bg-oxford-gold text-white'
                       : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
                   )}
                   onClick={() => setMobileMenuOpen(false)}
@@ -191,7 +191,7 @@ export default function Navigation() {
                         className={cn(
                           'block rounded-md px-3 py-2 text-sm font-medium transition-colors',
                           isActive(child.href)
-                            ? 'bg-[#FFAB13] text-white'
+                            ? 'bg-oxford-gold text-white'
                             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                         )}
                         onClick={() => setMobileMenuOpen(false)}

@@ -77,27 +77,40 @@ export default function CarsPage() {
 
                 <CardContent className="space-y-6">
                   {/* Technical Specifications */}
-                  {/* <div>
+                  <div>
                     <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
                       Specifications
                     </h3>
 
                     <div className="grid grid-cols-2 gap-3">
+                      { car.weight && (
                       <div className="rounded-md bg-gray-50 p-3">
                         <p className="text-sm text-gray-500">Weight</p>
                         <p className="font-semibold text-oxford-blue">
                           {car.weight} kg
                         </p>
                       </div>
+                      )}
 
-                      <div className="rounded-md bg-gray-50 p-3">
-                        <p className="text-sm text-gray-500">Peak power</p>
-                        <p className="font-semibold text-oxford-blue">
-                          {car.peakPower} kW
-                        </p>
-                      </div>
+                      {car.peakPower && (
+                        <div className="rounded-md bg-gray-50 p-3">
+                          <p className="text-sm text-gray-500">Peak power</p>
+                          <p className="font-semibold text-oxford-blue">
+                            {car.peakPower} kW
+                          </p>
+                        </div>
+                      )}
+
+                      {car.peakTorque && (
+                        <div className="rounded-md bg-gray-50 p-3">
+                          <p className="text-sm text-gray-500">Peak torque</p>
+                          <p className="font-semibold text-oxford-blue">
+                            {car.peakTorque} Nm
+                          </p>
+                        </div>
+                      )}
                     </div>
-                  </div> */}
+                  </div>
 
                   {/* Competition Results */}
                   <div>

@@ -293,8 +293,8 @@ export default function InclusionPage() {
             <p className="mb-4 text-gray-700">
               If you are a prospective member, a partner organisation, or
               a journalist with questions about our inclusion work, we are
-              happy to talk. For welfare concerns, contact {config.welfareOfficer.firstName} directly at
-              the address above. For everything else, use the team
+              happy to talk. For welfare concerns, contact {config.welfareOfficer.firstName} directly via
+              the form above. For everything else, use the team
               contact form.
             </p>
             <Link

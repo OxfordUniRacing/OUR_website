@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { config } from "@/lib/config";
+import { toTitleCase } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: 'Diversity & Inclusion | Oxford University Racing',
@@ -11,51 +13,101 @@ const demographics = [
   {
     label: 'Gender',
     items: [
-      { name: 'Men', value: 32 },
-      { name: 'Women', value: 8 },
+      { name: 'Men', value: 38 },
+      { name: 'Women', value: 13 },
       { name: 'Non-binary', value: 1 },
     ],
+    total: 52
+  },
+  {
+    label: 'Sexual Orientation',
+    items: [
+      { name: 'Heterosexual', value: 42 },
+      { name: 'LGBTQ+', value: 5 },
+      { name: 'Prefer not to say', value: 4 },
+    ],
+    total: 51
   },
   {
     label: 'Ethnicity',
     items: [
-      { name: 'White', value: 20 },
-      { name: 'Asian / Asian British', value: 14 },
-      { name: 'Mixed background', value: 4 },
-      { name: 'Arab', value: 1 },
-      { name: 'Other', value: 2 },
+      { name: 'White', value: 21 },
+      { name: 'Chinese', value: 10 },
+      { name: 'Indian', value: 5 },
+      { name: 'Mixed - White / Asian', value: 4 },
+      { name: 'Pakistani', value: 2 },
+      { name: 'Korean', value: 2 },
+      { name: 'Mixed - White / Black', value: 1 },
+      { name: 'Black', value: 1 },
+      { name: 'Indonesian', value: 1 },
+      { name: 'Malaysian', value: 1 },
+      { name: 'Filipino', value: 1 },
+      { name: 'Prefer not to say', value: 3 }
     ],
+    total: 52
   },
   {
-    label: 'International members',
+    label: 'Religious Beliefs',
     items: [
-      { name: 'UK domiciled', value: 27 },
-      { name: 'International', value: 14 },
-    ],
-  },
-  {
-    label: 'Secondary schooling',
-    items: [
-      { name: 'State comprehensive', value: 17 },
-      { name: 'State grammar', value: 7 },
-      { name: 'Private', value: 11 },
-      { name: 'Other / prefer not to say', value: 6 },
-    ],
-  },
-  {
-    label: 'LGBTQ+',
-    items: [
-      { name: 'LGB+', value: 6 },
-      { name: 'Heterosexual', value: 32 },
+      { name: 'Atheist/no religion or belief', value: 29 },
+      { name: 'Christian', value: 9 },
+      { name: 'Hindu', value: 3 },
+      { name: 'Muslim', value: 3 },
+      { name: 'Buddhist', value: 2 },
+      { name: 'Catholic', value: 2 },
       { name: 'Prefer not to say', value: 3 },
     ],
+    total: 51
   },
+  {
+    label: 'Secondary Schooling (11-16)',
+    items: [
+      { name: 'School outside the UK', value: 8 },
+      { name: 'UK independent or fee-paying school', value: 6 },
+      { name: 'UK state-funded grammar or selective school', value: 5 },
+      { name: 'UK state-funded comprehensive school', value: 4 },
+      { name: 'UK independent school attended on a full bursary', value: 1 },
+      { name: 'Home educated', value: 1 },
+    ],
+    total: 25
+  },
+  {
+    label: 'Pre-Degree Schooling (16-18)',
+    items: [
+      { name: 'UK state-funded school sixth form', value: 10 },
+      { name: 'School outside the UK', value: 7 },
+      { name: 'UK independent or fee-paying school', value: 5 },
+      { name: 'UK sixth form college', value: 2 },
+      { name: 'UK independent school attended on a full bursary', value: 1 },
+    ],
+    total: 25
+  },
+  {
+    label: 'Subject',
+    items: [
+      { name: 'Engineering', value: 48 },
+      { name: 'Mathematics', value: 4 },
+      { name: 'Physics', value: 4 },
+      { name: 'Humanities', value: 4},
+      { name: 'Materials Science', value: 3 },
+      { name: 'Mathematics & Computer Science', value: 2 },
+    ],
+    total: 65
+  },
+  {
+    label: 'Year Group',
+    items: [
+      { name: 'First Year', value: 37 },
+      { name: 'Second Year', value: 15 },
+      { name: 'Third Year', value: 7 },
+      { name: 'Fourth Year', value: 5 },
+    ],
+    total: 64
+  }
 ]
 
-const TOTAL = 41
-
-function Bar({ name, value }: { name: string; value: number }) {
-  const pct = Math.round((value / TOTAL) * 100)
+function Bar({ name, value, total }: { name: string; value: number; total: number }) {
+  const pct = Math.round((value / total) * 100)
   return (
     <div className="mb-2">
       <div className="flex justify-between text-sm text-gray-700">
@@ -124,14 +176,14 @@ export default function InclusionPage() {
               Welfare &amp; Inclusion Officer
             </h2>
             <p className="mb-4">
-              <span className="font-semibold">Sky Alexander</span>, serves as Oxford
-              University Racing&apos;s Welfare &amp; Inclusion Officer.
-              She is the team&apos;s confidential first point of contact
+              <span className="font-semibold">{config.welfareOfficer.fullName}</span>, serves as Oxford
+              University Racing&apos;s Welfare &amp; Inclusion Officer.{" "}
+              {toTitleCase(config.welfareOfficer.subjectPronoun)} is the team&apos;s confidential first point of contact
               for any member who wants to raise a concern about welfare,
               inclusion, or conduct.
             </p>
             <p className="mb-4">
-              Concerns can be raised informally with Sky, formally in
+              Concerns can be raised informally with {config.welfareOfficer.firstName}, formally in
               writing, or externally to the Department of
               Engineering Science Welfare Lead or the University
               Harassment Service. Reports are kept confidential
@@ -141,8 +193,8 @@ export default function InclusionPage() {
             <p>
               Confidential contact:{' '}
               <Link
-                href="https://forms.cloud.microsoft/e/PMw1TwrhrL"
-                className="underline text-[#FFAB13] hover:text-[#FFAB13]/90"
+                href={config.welfareOfficer.contactFormLink}
+                className="underline text-oxford-gold hover:text-oxford-gold/90"
               >
                 Concerns & Welfare Form
               </Link>
@@ -155,9 +207,9 @@ export default function InclusionPage() {
               Where we are today
             </h2>
             <p className="mb-6 text-sm text-gray-500">
-              Results of an anonymous team-wide DEI survey, November 2025.
-              n&nbsp;=&nbsp;41 responses. Percentages may not sum to 100%
-              due to rounding and prefer-not-to-say responses.
+              Results of an anonymous team-wide DEI survey, November 2026.
+              {/* n&nbsp;=&nbsp;52 responses and a team-wide course survey, n&nbsp;=&nbsp;65. 
+              Percentages may not sum to 100% due to rounding and prefer-not-to-say responses. */}
             </p>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               {demographics.map((group) => (
@@ -166,7 +218,7 @@ export default function InclusionPage() {
                     {group.label}
                   </h3>
                   {group.items.map((it) => (
-                    <Bar key={it.name} name={it.name} value={it.value} />
+                    <Bar key={it.name} name={it.name} value={it.value} total={group.total} />
                   ))}
                 </div>
               ))}
@@ -174,8 +226,8 @@ export default function InclusionPage() {
             <p className="mt-6 text-sm text-gray-600">
               We are honest about where we still fall short — particularly
               on gender balance, where women and non-binary members make
-              up roughly 22% of survey respondents. Closing that gap is an
-              explicit goal for the 2026 recruitment cycle.
+              up roughly 27% of survey respondents. Closing that gap is an
+              explicit goal for the 2027 recruitment cycle.
             </p>
           </section>
 
@@ -223,7 +275,7 @@ export default function InclusionPage() {
                   href="https://racingpride.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-oxford-blue underline hover:text-[#FFAB13]"
+                  className="text-oxford-blue underline hover:text-oxford-gold"
                 >
                   Racing Pride
                 </a>
@@ -241,8 +293,8 @@ export default function InclusionPage() {
             <p className="mb-4 text-gray-700">
               If you are a prospective member, a partner organisation, or
               a journalist with questions about our inclusion work, we are
-              happy to talk. For welfare concerns, contact Jon directly at
-              the address above. For everything else, use the team
+              happy to talk. For welfare concerns, contact {config.welfareOfficer.firstName} directly via
+              the form above. For everything else, use the team
               contact form.
             </p>
             <Link

@@ -40,11 +40,16 @@ content:
         type: number
         required: false
         description: In kg
-      # - name: peakPower
-      #   label: Peak Power
-      #   type: number
-      #   required: true
-      #   description: In kW
+      - name: peakPower
+        label: Peak Power
+        type: number
+        required: false
+        description: In kW
+      - name: peakTorque
+        label: Peak Torque
+        type: number
+        required: false
+        description: In Nm
       - name: overallPlace
         label: Overall Place
         type: string

@@ -15,6 +15,7 @@ const config: Config = {
           peach: '#E08D79',
           green: '#426A5A',
           royal: '#1D42A6',
+          gold: '#FFAB13',
         },
         primary: {
           DEFAULT: '#002147',

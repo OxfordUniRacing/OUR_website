@@ -24,7 +24,7 @@ const roleOrder = [
 
 // Helper component to display team member cards
 
-export function TeamMemberCards({ members, maxMembers = 2, displayExcessNoImage = false }: { members: any[], maxMembers?: number, displayExcessNoImage?: boolean }) {
+export function TeamMemberCards({ members, maxMembers = Infinity, displayExcessNoImage = false }: { members: any[], maxMembers?: number, displayExcessNoImage?: boolean }) {
   // Sort members by roleOrder, then alphabetically by name
   const sortedMembers = [...members].sort((a, b) => {
     const aIndex = roleOrder.indexOf(a.role)
@@ -256,7 +256,7 @@ export default function TeamPage() {
           <p className="text-gray-600 mb-6">
             The Leadership Team is responsible for the strategic direction of the project, ensuring that all sub-teams work together cohesively to deliver an exceptional race car. They manage resources, coordinate with sponsors, and represent the team at events.
           </p>
-          <TeamMemberCards members={leadershipMembers} maxMembers={6} />
+          <TeamMemberCards members={leadershipMembers} />
           <div className="text-sm text-gray-500">
             {leadershipMembers.length} total members
           </div>
@@ -416,7 +416,7 @@ export default function TeamPage() {
           <p className="text-gray-600 mb-6">
             The Wheel Assembly Team is responsible for the design and integration of our suspension and steering systems. They work closely with the Chassis Team to ensure optimal handling characteristics and implement innovative solutions for wheel mounting and alignment.
           </p>
-          <TeamMemberCards members={wheelAssemblyMembers} maxMembers={3} />
+          <TeamMemberCards members={wheelAssemblyMembers} />
           <div className="text-sm text-gray-500">
             {wheelAssemblyMembers.length} total members
           </div>
@@ -436,7 +436,7 @@ export default function TeamPage() {
           <p className="text-gray-600 mb-6">
             The Operations Team manages the logistics, manufacturing and communications that keep our project running smoothly. From sourcing materials and organizing build schedules to managing social media and corporate sponsorship, they ensure that every team has what they need to succeed and that our car is built to the highest quality standards.
           </p>
-          <TeamMemberCards members={operationsMembers} maxMembers={3} />
+          <TeamMemberCards members={operationsMembers} />
           <div className="text-sm text-gray-500">
             {operationsMembers.length} total members
           </div>

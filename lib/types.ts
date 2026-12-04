@@ -20,7 +20,8 @@ export interface Car {
   featuredImage: string
   excerpt: string
   weight: number
-  // peakPower: number
+  peakPower: number
+  peakTorque: number
   overallPlace: string
   designPlace: string
   costPlace: string

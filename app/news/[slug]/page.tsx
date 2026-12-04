@@ -10,8 +10,6 @@ type Props = {
   params: { slug: string }
 }
 
-export const dynamicParams = false
-
 export function generateStaticParams() {
   const articles = getNewsArticles()
 
@@ -130,7 +128,7 @@ export default async function NewsArticlePage({ params }: Props) {
         <div
           className="
             news-article-content mt-8 sm:mt-10 max-w-none
-            text-base leading-8 text-gray-800 sm:text-lg
+            text-base leading-8 text-gray-900 sm:text-lg
             [&_h1]:mb-4 [&_h1]:mt-8 [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:leading-tight [&_h1]:text-oxford-blue
             [&_h2]:mb-3 [&_h2]:mt-7 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-oxford-blue
             [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-oxford-blue
